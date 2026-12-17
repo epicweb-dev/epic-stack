@@ -10,8 +10,8 @@ instructions:
 
 ### System Requirements
 
-- [Node.js](https://nodejs.org/) ^22.18.0 || ^24.0.0 || ^26.0.0 (see the `engines` field in `package.json`)
-- [npm](https://npmjs.com/) ^10.9.2
+- [Node.js](https://nodejs.org/) ^22.18.0 (Node.js 22.18 or later in the 22.x series)
+- [npm](https://npmjs.com/) >= 8.18.0
 - [git](https://git-scm.com/) >= 2.38.0
 
 ### Setup steps
