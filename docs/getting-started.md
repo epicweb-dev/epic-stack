@@ -2,7 +2,8 @@
 
 The Epic Stack is a [Remix Stack](https://remix.run/stacks). To start your Epic
 Stack, run the following [`npx`](https://docs.npmjs.com/cli/v9/commands/npx)
-command using the current LTS version of Node.js:
+command using the Node.js version supported by the stack (currently `^22.18.0`,
+which means Node.js 22.18 or later in the 22.x series):
 
 ```sh
 npx epicli new <project-name>
