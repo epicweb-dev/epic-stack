@@ -10,7 +10,7 @@ instructions:
 
 ### System Requirements
 
-- [Node.js](https://nodejs.org/) >= 20.0.0
+- [Node.js](https://nodejs.org/) ^22.18.0 (Node.js 22.18 or later in the 22.x series)
 - [npm](https://npmjs.com/) >= 8.18.0
 - [git](https://git-scm.com/) >= 2.38.0
 
