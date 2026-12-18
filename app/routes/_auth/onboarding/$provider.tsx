@@ -36,7 +36,6 @@ export const providerIdKey = 'providerId'
 export const prefilledProfileKey = 'prefilledProfile'
 
 const SignupFormSchema = z.object({
-	imageUrl: z.string().optional(),
 	username: UsernameSchema,
 	name: NameSchema,
 	agreeToTermsOfServiceAndPrivacyPolicy: z.boolean({
@@ -82,8 +81,14 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 	)
 	const prefilledProfile = verifySession.get(prefilledProfileKey)
 
+	const imageUrl =
+		typeof prefilledProfile?.imageUrl === 'string'
+			? prefilledProfile.imageUrl
+			: null
+
 	return {
 		email,
+		imageUrl,
 		status: 'idle',
 		submission: {
 			initialValue: prefilledProfile ?? {},
@@ -116,8 +121,14 @@ export async function action({ request, params }: Route.ActionArgs) {
 				return
 			}
 		}).transform(async (data) => {
+			const prefilledProfile = verifySession.get(prefilledProfileKey)
+			const imageUrl =
+				typeof prefilledProfile?.imageUrl === 'string'
+					? prefilledProfile.imageUrl
+					: undefined
 			const session = await signupWithConnection({
 				...data,
+				imageUrl,
 				email,
 				providerId: String(providerId),
 				providerName,
@@ -196,17 +207,16 @@ export default function OnboardingProviderRoute({
 					className="mx-auto max-w-sm min-w-full sm:min-w-[368px]"
 					{...getFormProps(form)}
 				>
-					{fields.imageUrl.initialValue ? (
+					{loaderData.imageUrl ? (
 						<div className="mb-4 flex flex-col items-center justify-center gap-4">
 							<img
-								src={fields.imageUrl.initialValue}
+								src={loaderData.imageUrl}
 								alt="Profile"
 								className="size-24 rounded-full"
 							/>
 							<p className="text-body-sm text-muted-foreground">
 								You can change your photo later
 							</p>
-							<input {...getInputProps(fields.imageUrl, { type: 'hidden' })} />
 						</div>
 					) : null}
 					<Field
