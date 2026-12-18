@@ -8,6 +8,7 @@ import express from 'express'
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit'
 import getPort, { portNumbers } from 'get-port'
 import morgan from 'morgan'
+import { getHttpsRedirectUrl } from '#app/utils/host.ts'
 
 const MODE = process.env.NODE_ENV ?? 'development'
 const IS_PROD = MODE === 'production'
@@ -22,20 +23,15 @@ if (SENTRY_ENABLED) {
 
 const app = express()
 
-const getHost = (req: { get: (key: string) => string | undefined }) =>
-	req.get('X-Forwarded-Host') ?? req.get('host') ?? ''
-
 // fly is our proxy
 app.set('trust proxy', true)
 
 // ensure HTTPS only (X-Forwarded-Proto comes from Fly)
 app.use((req, res, next) => {
-	if (req.method !== 'GET') return next()
-	const proto = req.get('X-Forwarded-Proto')
-	const host = getHost(req)
-	if (proto === 'http') {
+	const redirectUrl = getHttpsRedirectUrl(req)
+	if (redirectUrl) {
 		res.set('X-Forwarded-Proto', 'https')
-		res.redirect(`https://${host}${req.originalUrl}`)
+		res.redirect(redirectUrl)
 		return
 	}
 	next()
