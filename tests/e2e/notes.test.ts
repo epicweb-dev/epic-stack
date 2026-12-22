@@ -15,6 +15,7 @@ test('Users can create notes', async ({ page, navigate, login }) => {
 
 	await page.getByRole('button', { name: /submit/i }).click()
 	await expect(page).toHaveURL(new RegExp(`/users/${user.username}/notes/.*`))
+	await expect(page.getByRole('heading', { name: newNote.title })).toBeVisible()
 })
 
 test('Users can edit notes', async ({ page, navigate, login }) => {
