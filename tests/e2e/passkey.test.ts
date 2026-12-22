@@ -74,7 +74,7 @@ test('Users can register and use passkeys', async ({
 
 	// Check for error message before waiting for completion
 	const errorLocator = page.getByText(/failed to authenticate/i)
-	const errorPromise = errorLocator.waitFor({ timeout: 1000 }).then(() => {
+	const errorPromise = errorLocator.waitFor().then(() => {
 		throw new Error('Passkey authentication failed')
 	})
 
