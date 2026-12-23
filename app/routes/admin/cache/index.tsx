@@ -1,5 +1,4 @@
 import { invariantResponse } from '@epic-web/invariant'
-import { type SEOHandle } from '@nasa-gcn/remix-seo'
 import {
 	redirect,
 	Form,
@@ -25,6 +24,7 @@ import {
 } from '#app/utils/litefs.server.ts'
 import { useDebounce, useDoubleCheck } from '#app/utils/misc.tsx'
 import { requireUserWithRole } from '#app/utils/permissions.server.ts'
+import { type SEOHandle } from '#app/utils/seo.ts'
 import { type Route } from './+types/index.ts'
 
 export const handle: SEOHandle = {
