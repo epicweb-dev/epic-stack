@@ -132,6 +132,10 @@ This page links to examples of how to implement some things with the Epic Stack.
   server-only public X search example using the published TypeScript SDK. It
   validates untrusted results, mocks the external request with MSW, and includes
   unit and Playwright tests.
+- [A restock forecast that survives a closed tab](https://github.com/primitivesystemsdev/epic-stack-with-primitive)
+  by [@primitivesystemsdev](https://github.com/primitivesystemsdev) shows how to
+  save a signed-in user's request in Prisma and recover the same run after a
+  lost reply. Run the worker locally with MSW or connect a Primitive project.
 
 ## How to contribute
 
