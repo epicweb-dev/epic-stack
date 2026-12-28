@@ -16,6 +16,7 @@ import { remember } from '@epic-web/remember'
 import { LRUCache } from 'lru-cache'
 import { z } from 'zod'
 import { updatePrimaryCacheValue } from '#app/routes/admin/cache/sqlite.server.ts'
+import { bufferReplacer, bufferReviver } from './cache-buffer.server.ts'
 import { getInstanceInfo, getInstanceInfoSync } from './litefs.server.ts'
 import { cachifiedTimingReporter, type Timings } from './timing.server.ts'
 
@@ -88,31 +89,6 @@ export const lruCache = {
 	get: (key) => lru.get(key),
 	delete: (key) => lru.delete(key),
 } satisfies Cache
-
-const isBuffer = (obj: unknown): obj is Buffer =>
-	Buffer.isBuffer(obj) || obj instanceof Uint8Array
-
-function bufferReplacer(_key: string, value: unknown) {
-	if (isBuffer(value)) {
-		return {
-			__isBuffer: true,
-			data: value.toString('base64'),
-		}
-	}
-	return value
-}
-
-function bufferReviver(_key: string, value: unknown) {
-	if (
-		value &&
-		typeof value === 'object' &&
-		'__isBuffer' in value &&
-		(value as any).data
-	) {
-		return Buffer.from((value as any).data, 'base64')
-	}
-	return value
-}
 
 const cacheEntrySchema = z.object({
 	metadata: z.object({

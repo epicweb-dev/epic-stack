@@ -1,5 +1,6 @@
 import { redirect } from 'react-router'
 import { z } from 'zod'
+import { bufferReplacer } from '#app/utils/cache-buffer.server.ts'
 import { cache } from '#app/utils/cache.server.ts'
 import {
 	getInstanceInfo,
@@ -28,7 +29,7 @@ export async function updatePrimaryCacheValue({
 			Authorization: `Bearer ${token}`,
 			'Content-Type': 'application/json',
 		},
-		body: JSON.stringify({ key, cacheValue }),
+		body: JSON.stringify({ key, cacheValue }, bufferReplacer),
 	})
 }
 
