@@ -18,6 +18,10 @@ new file in the `tests` directory to test your changes.
 To run these tests in development, run `npm run test:e2e:dev` which will start
 the dev server for the app and run Playwright on it.
 
+The tests use their own SQLite database (`tests/prisma/e2e.db`), which is
+recreated from the migrations on every run, so your development data is left
+alone. Stop any server already running on the same port first.
+
 We have a fixture for testing authenticated features without having to go
 through the login flow:
 
@@ -28,8 +32,8 @@ test('my test', async ({ page, login }) => {
 })
 ```
 
-We also auto-delete the user at the end of your test. That way, we can keep your
-local db clean and keep your tests isolated from one another.
+We also auto-delete the user at the end of your test. That way, we can keep the
+test db clean and keep your tests isolated from one another.
 
 ## Vitest
 
