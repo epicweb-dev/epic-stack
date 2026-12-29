@@ -36,7 +36,8 @@ const GitHubEmailsResponseSchema = z.array(GitHubEmailSchema)
 const GitHubUserResponseSchema = z.object({
 	login: z.string(),
 	id: z.number().or(z.string()),
-	name: z.string().optional(),
+	// GitHub sends null when the user hasn't set a display name
+	name: z.string().nullish(),
 	avatar_url: z.string().optional(),
 })
 
@@ -93,7 +94,7 @@ export class GitHubProvider implements AuthProvider {
 				return {
 					id: user.id,
 					email,
-					name: user.name,
+					name: user.name ?? undefined,
 					username: user.login,
 					imageUrl: user.avatar_url,
 				}
