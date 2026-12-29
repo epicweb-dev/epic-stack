@@ -40,6 +40,21 @@ test('a new user goes to onboarding', async () => {
 	expect(response).toHaveRedirect('/onboarding/github')
 })
 
+test('a new user without a GitHub display name goes to onboarding', async () => {
+	const githubUser = await insertGitHubUser()
+	server.use(
+		http.get('https://api.github.com/user', () =>
+			HttpResponse.json({ ...githubUser.profile, name: null }),
+		),
+	)
+	const request = await setupRequest({ code: githubUser.code })
+	const response = await loader({
+		request,
+		...LOADER_ARGS_BASE,
+	}).catch((e) => e)
+	expect(response).toHaveRedirect('/onboarding/github')
+})
+
 test('when auth fails, send the user to login with a toast', async () => {
 	consoleError.mockImplementation(() => {})
 	server.use(
